@@ -53,6 +53,19 @@ export function LienmarkDashboard() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [menuOpen])
 
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null
+      if (event.key !== '/' || target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA') return
+      const input = document.getElementById('asset-query')
+      if (!input) return
+      event.preventDefault()
+      input.focus()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
   function runLookup(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!asset.trim()) return
