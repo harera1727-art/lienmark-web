@@ -40,6 +40,10 @@ export function LienmarkDashboard() {
   const [notice, setNotice] = useState('')
   const pendingCount = useMemo(() => initialRequests.length - signed.length, [signed])
 
+  function updateAsset(value: string) {
+    setAsset(value)
+    if (lookup !== 'idle') setLookup('idle')
+  }
   useEffect(() => {
     if (!menuOpen) return
     function onKeyDown(event: KeyboardEvent) {
@@ -112,14 +116,14 @@ export function LienmarkDashboard() {
           <div className="page-heading"><div><h1>{pageTitle}</h1><p>{pageSubtitle}</p></div><button className="wallet-button" onClick={() => setNotice('Wallet connection is not configured in this design-stage preview.')}><Wallet size={16} /> Connect wallet</button></div>
 
           {section === 'Asset lookup' ? (
-            <LookupPanel asset={asset} setAsset={setAsset} lookup={lookup} runLookup={runLookup} />
+            <LookupPanel asset={asset} setAsset={updateAsset} lookup={lookup} runLookup={runLookup} />
           ) : section === 'Signing inbox' ? (
             <section className="inbox-page"><div className="section-heading"><div><h2>Needs your signature</h2><p>{pendingCount} requests are waiting for review</p></div><span className="subtle-tag">{pendingCount} pending</span></div><RequestList signed={signed} signRequest={signRequest} /></section>
           ) : section === 'My records' ? (
             <RecordsPanel />
           ) : (
             <>
-              <LookupPanel asset={asset} setAsset={setAsset} lookup={lookup} runLookup={runLookup} compact />
+              <LookupPanel asset={asset} setAsset={updateAsset} lookup={lookup} runLookup={runLookup} compact />
               <section className="metrics-grid" aria-label="Registry summary">
                 <Metric label="Active liens" value="12" change="2 added this month" icon={Landmark} accent="green" />
                 <Metric label="Active holds" value="03" change="1 expiring soon" icon={Clock3} accent="orange" />
