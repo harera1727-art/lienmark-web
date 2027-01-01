@@ -127,7 +127,7 @@ export function LienmarkDashboard() {
               <section className="metrics-grid" aria-label="Registry summary">
                 <Metric label="Active liens" value="12" change="2 added this month" icon={Landmark} accent="green" />
                 <Metric label="Active holds" value="03" change="1 expiring soon" icon={Clock3} accent="orange" />
-                <Metric label="Awaiting signature" value={String(pendingCount).padStart(2, '0')} change="Across 2 transactions" icon={Fingerprint} accent="blue" />
+                <Metric label="Awaiting signature" value={String(pendingCount).padStart(2, '0')} change={`Across ${initialRequests.length} transactions`} icon={Fingerprint} accent="blue" />
                 <Metric label="Registry activity" value="98.4%" change="Network availability" icon={Activity} accent="neutral" />
               </section>
               <div className="dashboard-grid">
