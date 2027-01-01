@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   Activity, ArrowDownLeft, ArrowUpRight, ArrowUpRightFromSquare, Bell, Check, ChevronDown,
   CircleHelp, Clock3, FileCheck2, Fingerprint, Landmark, LayoutDashboard, Menu, MoreHorizontal,
@@ -40,6 +40,19 @@ export function LienmarkDashboard() {
   const [notice, setNotice] = useState('')
   const pendingCount = useMemo(() => initialRequests.length - signed.length, [signed])
 
+  function updateAsset(value: string) {
+    setAsset(value)
+    if (lookup !== 'idle') setLookup('idle')
+  }
+  useEffect(() => {
+    if (!menuOpen) return
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
+
   function runLookup(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!asset.trim()) return
@@ -62,7 +75,7 @@ export function LienmarkDashboard() {
 
   return (
     <main className="app-shell">
-      <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
+      <aside id="app-sidebar" className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
         <a className="brand" href="#overview" onClick={() => setSection('Overview')} aria-label="Lienmark home">
           <BrandMark /><span>lienmark</span><span className="brand-beta">TESTNET</span>
         </a>
@@ -94,23 +107,23 @@ export function LienmarkDashboard() {
 
       <section className="main-area">
         <header className="topbar">
-          <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation"><Menu size={20} /></button>
+          <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="app-sidebar"><Menu size={20} /></button>
           <div className="breadcrumb"><span>Workspace</span><span className="crumb-slash">/</span><strong>{section}</strong></div>
-          <div className="topbar-actions"><span className="network-pill"><span className="network-dot" /> Testnet</span><button className="icon-button" aria-label="Notifications" onClick={() => setNotice('You’re all caught up.')}><Bell size={18} /><i /></button><button className="help-button" onClick={() => setNotice('Help center is coming soon.')}><CircleHelp size={17} /></button></div>
+          <div className="topbar-actions"><span className="network-pill"><span className="network-dot" /> Testnet</span><button className="icon-button" aria-label="Notifications" onClick={() => setNotice('You’re all caught up.')}><Bell size={18} /><i aria-hidden="true" /></button><button className="help-button" aria-label="Help" onClick={() => setNotice('Help center is coming soon.')}><CircleHelp size={17} /></button></div>
         </header>
         <div className="content-wrap">
           <div className="eyebrow"><span className="eyebrow-line" /> LIENMARK REGISTRY <span className="eyebrow-dot">·</span> TESTNET</div>
           <div className="page-heading"><div><h1>{pageTitle}</h1><p>{pageSubtitle}</p></div><button className="wallet-button" onClick={() => setNotice('Wallet connection is not configured in this design-stage preview.')}><Wallet size={16} /> Connect wallet</button></div>
 
           {section === 'Asset lookup' ? (
-            <LookupPanel asset={asset} setAsset={setAsset} lookup={lookup} runLookup={runLookup} />
+            <LookupPanel asset={asset} setAsset={updateAsset} lookup={lookup} runLookup={runLookup} />
           ) : section === 'Signing inbox' ? (
             <section className="inbox-page"><div className="section-heading"><div><h2>Needs your signature</h2><p>{pendingCount} requests are waiting for review</p></div><span className="subtle-tag">{pendingCount} pending</span></div><RequestList signed={signed} signRequest={signRequest} /></section>
           ) : section === 'My records' ? (
             <RecordsPanel />
           ) : (
             <>
-              <LookupPanel asset={asset} setAsset={setAsset} lookup={lookup} runLookup={runLookup} compact />
+              <LookupPanel asset={asset} setAsset={updateAsset} lookup={lookup} runLookup={runLookup} compact />
               <section className="metrics-grid" aria-label="Registry summary">
                 <Metric label="Active liens" value="12" change="2 added this month" icon={Landmark} accent="green" />
                 <Metric label="Active holds" value="03" change="1 expiring soon" icon={Clock3} accent="orange" />
@@ -137,7 +150,7 @@ export function LienmarkDashboard() {
           <footer className="page-footer"><span>© 2027 Lienmark</span><span><i /> Soroban RPC synced <b>·</b> PostgreSQL index current</span><span>Design stage · Testnet only</span></footer>
         </div>
       </section>
-      {notice && <div className="toast" role="status"><Sparkles size={16} /><span>{notice}</span><button onClick={() => setNotice('')} aria-label="Dismiss notification"><X size={16} /></button></div>}
+      {notice && <div className="toast" role="status" aria-live="polite" aria-atomic="true"><Sparkles size={16} /><span>{notice}</span><button onClick={() => setNotice('')} aria-label="Dismiss notification"><X size={16} /></button></div>}
     </main>
   )
 }
@@ -165,5 +178,13 @@ function ActivityRow({ icon: Icon, tone, title, desc, time, status }: { icon: ty
 }
 
 function RecordsPanel() {
-  return <section className="panel records-panel"><div className="section-heading"><div><h2>Your asset records</h2><p>Holds, liens, and refinance activity tied to your wallet.</p></div><button className="filter-button">All records <ChevronDown size={14} /></button></div><div className="records-table"><div className="record-table-head"><span>RECORD</span><span>ASSET</span><span>STATUS</span><span>DETAIL</span><span /></div>{records.map((record) => <div className="record-row" key={record.asset}><span className="record-name"><span className={`record-symbol ${record.tone}`}><Landmark size={16} /></span><strong>{record.title}</strong></span><span>{record.asset}</span><span className={`record-state ${record.tone}`}><i />{record.status}</span><span>{record.detail}</span><button aria-label={`Open ${record.title} record`}><ArrowUpRight size={16} /></button></div>)}</div><div className="record-disclaimer"><ShieldAlert size={16} /> Registry records are not legal filings and only reflect participating lenders.</div></section>
+  const [filter, setFilter] = useState<'all' | 'hold' | 'active'>('all')
+  const visible = filter === 'all' ? records : records.filter((record) => record.tone === filter)
+  const filterLabel = filter === 'all' ? 'All records' : filter === 'hold' ? 'Holds' : 'Liens'
+
+  function cycleFilter() {
+    setFilter((current) => (current === 'all' ? 'hold' : current === 'hold' ? 'active' : 'all'))
+  }
+
+  return <section className="panel records-panel"><div className="section-heading"><div><h2>Your asset records</h2><p>Holds, liens, and refinance activity tied to your wallet.</p></div><button className="filter-button" onClick={cycleFilter} aria-label={`Filter records: ${filterLabel}`}>{filterLabel} <ChevronDown size={14} /></button></div><div className="records-table"><div className="record-table-head"><span>RECORD</span><span>ASSET</span><span>STATUS</span><span>DETAIL</span><span /></div>{visible.map((record) => <div className="record-row" key={record.asset}><span className="record-name"><span className={`record-symbol ${record.tone}`}><Landmark size={16} /></span><strong>{record.title}</strong></span><span>{record.asset}</span><span className={`record-state ${record.tone}`}><i />{record.status}</span><span>{record.detail}</span><button aria-label={`Open ${record.title} record`}><ArrowUpRight size={16} /></button></div>)}</div><div className="record-disclaimer"><ShieldAlert size={16} /> Registry records are not legal filings and only reflect participating lenders.</div></section>
 }

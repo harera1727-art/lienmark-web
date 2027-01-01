@@ -10,6 +10,19 @@ export const metadata: Metadata = {
   title: 'Lienmark — Asset lien registry',
   description: 'A shared asset registry for lenders. Check claims, coordinate signatures, and track disbursement holds on Stellar testnet.',
   generator: 'Lienmark',
+  applicationName: 'Lienmark',
+  keywords: ['asset lien registry', 'Stellar', 'lending', 'collateral', 'disbursement hold'],
+  openGraph: {
+    type: 'website',
+    siteName: 'Lienmark',
+    title: 'Lienmark — Asset lien registry',
+    description: 'A shared asset registry for lenders on Stellar testnet.',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Lienmark — Asset lien registry',
+    description: 'A shared asset registry for lenders on Stellar testnet.',
+  },
   icons: {
     icon: [
       {

@@ -20,14 +20,15 @@ React app for lenders and borrowers using Lienmark.
 Loan documents are hashed in the browser and never uploaded. "Clear" means only that nothing active is recorded in Lienmark.
 
 ## Stack
-React, TypeScript, Vite, `@stellar/stellar-sdk`, `@stellar/freighter-api`
+Next.js 16, React 19, TypeScript, Tailwind CSS 4, Base UI. The design-stage app lives in `lienmark-ui-design/`.
 
 ## Run
 ```bash
-npm install
-cp .env.example .env   # VITE_API_URL, VITE_NETWORK_PASSPHRASE
-npm run dev
+cd lienmark-ui-design
+pnpm install
+pnpm dev
 ```
+Copy `.env.example` to `.env` and fill in the values if you need a custom API URL or network settings.
 
 ## License
 MIT
