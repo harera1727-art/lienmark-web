@@ -72,6 +72,7 @@
   body { @apply bg-background text-foreground font-sans; margin: 0; }
   button, input { font: inherit; }
   button { cursor: pointer; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 }
 
 .app-shell { min-height: 100vh; display: flex; background: var(--background); color: var(--foreground); font-size: 14px; }
