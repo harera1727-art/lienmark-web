@@ -1,3 +1,5 @@
+Lienmark is a shared registry on Stellar that helps lenders stop the same car, generator or machine being pledged for two loans. Lenders and borrowers sign each claim together, assets can be held while a loan is processed, and refinancing moves a claim to a new lender in one step. Lienmark holds no funds and is not a legal filing.
+
 # lienmark-web
 
 React app for lenders and borrowers using Lienmark.
