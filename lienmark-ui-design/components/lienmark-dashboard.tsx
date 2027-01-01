@@ -38,6 +38,13 @@ export function LienmarkDashboard() {
   const [signed, setSigned] = useState<string[]>([])
   const [menuOpen, setMenuOpen] = useState(false)
   const [notice, setNotice] = useState('')
+
+  useEffect(() => {
+    if (!notice) return
+    const timer = window.setTimeout(() => setNotice(''), 5000)
+    return () => window.clearTimeout(timer)
+  }, [notice])
+
   const pendingCount = useMemo(() => initialRequests.length - signed.length, [signed])
 
   function updateAsset(value: string) {
