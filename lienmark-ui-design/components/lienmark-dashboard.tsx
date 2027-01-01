@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   Activity, ArrowDownLeft, ArrowUpRight, ArrowUpRightFromSquare, Bell, Check, ChevronDown,
   CircleHelp, Clock3, FileCheck2, Fingerprint, Landmark, LayoutDashboard, Menu, MoreHorizontal,
@@ -44,6 +44,14 @@ export function LienmarkDashboard() {
     setAsset(value)
     if (lookup !== 'idle') setLookup('idle')
   }
+  useEffect(() => {
+    if (!menuOpen) return
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
 
   function runLookup(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -67,7 +75,7 @@ export function LienmarkDashboard() {
 
   return (
     <main className="app-shell">
-      <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
+      <aside id="app-sidebar" className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
         <a className="brand" href="#overview" onClick={() => setSection('Overview')} aria-label="Lienmark home">
           <BrandMark /><span>lienmark</span><span className="brand-beta">TESTNET</span>
         </a>
@@ -99,9 +107,9 @@ export function LienmarkDashboard() {
 
       <section className="main-area">
         <header className="topbar">
-          <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation"><Menu size={20} /></button>
+          <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="app-sidebar"><Menu size={20} /></button>
           <div className="breadcrumb"><span>Workspace</span><span className="crumb-slash">/</span><strong>{section}</strong></div>
-          <div className="topbar-actions"><span className="network-pill"><span className="network-dot" /> Testnet</span><button className="icon-button" aria-label="Notifications" onClick={() => setNotice('You’re all caught up.')}><Bell size={18} /><i /></button><button className="help-button" onClick={() => setNotice('Help center is coming soon.')}><CircleHelp size={17} /></button></div>
+          <div className="topbar-actions"><span className="network-pill"><span className="network-dot" /> Testnet</span><button className="icon-button" aria-label="Notifications" onClick={() => setNotice('You’re all caught up.')}><Bell size={18} /><i aria-hidden="true" /></button><button className="help-button" aria-label="Help" onClick={() => setNotice('Help center is coming soon.')}><CircleHelp size={17} /></button></div>
         </header>
         <div className="content-wrap">
           <div className="eyebrow"><span className="eyebrow-line" /> LIENMARK REGISTRY <span className="eyebrow-dot">·</span> TESTNET</div>
