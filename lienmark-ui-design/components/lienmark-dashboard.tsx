@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   Activity, ArrowDownLeft, ArrowUpRight, ArrowUpRightFromSquare, Bell, Check, ChevronDown,
   CircleHelp, Clock3, FileCheck2, Fingerprint, Landmark, LayoutDashboard, Menu, MoreHorizontal,
@@ -39,6 +39,15 @@ export function LienmarkDashboard() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [notice, setNotice] = useState('')
   const pendingCount = useMemo(() => initialRequests.length - signed.length, [signed])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
 
   function runLookup(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
