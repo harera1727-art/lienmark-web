@@ -24,10 +24,11 @@ React, TypeScript, Vite, `@stellar/stellar-sdk`, `@stellar/freighter-api`
 
 ## Run
 ```bash
-npm install
-cp .env.example .env   # VITE_API_URL, VITE_NETWORK_PASSPHRASE
-npm run dev
+cd lienmark-ui-design
+pnpm install
+pnpm dev
 ```
+Copy `.env.example` to `.env` and fill in the values if you need a custom API URL or network settings.
 
 ## License
 MIT
