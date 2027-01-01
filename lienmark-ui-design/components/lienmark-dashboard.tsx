@@ -147,7 +147,7 @@ export function LienmarkDashboard() {
               <div className="disclaimer"><ShieldAlert size={17} /><p><strong>Know what “clear” means.</strong> A clear lookup means no active claim is recorded in Lienmark. It is not a legal search, title verification, or guarantee of ownership.</p><button onClick={() => setNotice('Lienmark is a shared registry among participating lenders and does not replace a legal filing.')}>Learn more <ArrowUpRight size={13} /></button></div>
             </>
           )}
-          <footer className="page-footer"><span>© 2027 Lienmark</span><span><i /> Soroban RPC synced <b>·</b> PostgreSQL index current</span><span>Design stage · Testnet only</span></footer>
+          <footer className="page-footer"><span>© {new Date().getFullYear()} Lienmark</span><span><i /> Soroban RPC synced <b>·</b> PostgreSQL index current</span><span>Design stage · Testnet only</span></footer>
         </div>
       </section>
       {notice && <div className="toast" role="status" aria-live="polite" aria-atomic="true"><Sparkles size={16} /><span>{notice}</span><button onClick={() => setNotice('')} aria-label="Dismiss notification"><X size={16} /></button></div>}
