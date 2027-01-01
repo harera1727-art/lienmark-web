@@ -227,7 +227,8 @@
 .records-table { margin-top: 18px; }
 .record-table-head,.record-row { display: grid; grid-template-columns: 1.15fr 1.3fr .85fr 1fr 24px; align-items: center; gap: 10px; }
 .record-table-head { padding: 0 10px 9px; color: #9aa49e; font: 600 8px 'Geist Mono', monospace; letter-spacing: .07em; }
-.record-row { min-height: 57px; padding: 7px 10px; border-top: 1px solid #eff2f0; color: #7e8a83; font-size: 9px; }
+.record-row { min-height: 57px; padding: 7px 10px; border-top: 1px solid #eff2f0; color: #7e8a83; font-size: 9px; transition: background .16s; }
+.record-row:hover { background: #fafcfb; }
 .record-name { display: flex; align-items: center; gap: 8px; color: #4b5a51; }
 .record-name strong { font-size: 10px; font-weight: 590; }
 .record-symbol { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; color: #a87534; background: #fbf1e4; }
