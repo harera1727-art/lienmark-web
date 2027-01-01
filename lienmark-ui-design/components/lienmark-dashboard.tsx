@@ -104,6 +104,7 @@ export function LienmarkDashboard() {
           </button>
         </div>
       </aside>
+      {menuOpen && <button type="button" className="sidebar-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)} />}
 
       <section className="main-area">
         <header className="topbar">
