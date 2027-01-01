@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 
 import { BrandMark } from '@/components/brand-mark'
+import { initialRequests, records } from '@/lib/data'
 
 type Section = 'Overview' | 'Asset lookup' | 'Signing inbox' | 'My records'
 
@@ -28,6 +29,9 @@ const records = [
   { title: 'Lien registration', asset: 'Yamaha EF7200E · ···Q021', status: 'Active lien', detail: 'Expires 14 Sep 2027', tone: 'active' },
   { title: 'Refinance', asset: 'Komatsu PC210 · ···881D', status: 'Complete', detail: 'Recorded 21 Jun 2027', tone: 'clear' },
 ]
+function BrandMark() {
+  return <div className="brand-mark" aria-hidden="true"><span /><span /><span /></div>
+}
 
 export function LienmarkDashboard() {
   const [section, setSection] = useState<Section>('Overview')
