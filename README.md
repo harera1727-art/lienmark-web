@@ -1,0 +1,31 @@
+# lienmark-web
+
+React app for lenders and borrowers using Lienmark.
+
+> Status: design stage. Testnet only.
+
+## Three core features
+- **Two-key liens:** the lender starts a lien; the borrower reviews it from a link and signs with their wallet.
+- **Disbursement hold:** reserve an asset while processing a loan, with a visible countdown.
+- **Atomic refinance:** a three-step tracker showing which party has signed.
+
+## Screens
+- **Check an asset:** clear, held, encumbered or disputed.
+- **Signing inbox:** requests waiting for you.
+- **My records:** extend, release, cancel holds and see upcoming expiries.
+- **Admin:** approve lenders and flag disputes.
+
+Loan documents are hashed in the browser and never uploaded. "Clear" means only that nothing active is recorded in Lienmark.
+
+## Stack
+React, TypeScript, Vite, `@stellar/stellar-sdk`, `@stellar/freighter-api`
+
+## Run
+```bash
+npm install
+cp .env.example .env   # VITE_API_URL, VITE_NETWORK_PASSPHRASE
+npm run dev
+```
+
+## License
+MIT
