@@ -118,7 +118,7 @@ export function LienmarkDashboard() {
           {section === 'Asset lookup' ? (
             <LookupPanel asset={asset} setAsset={updateAsset} lookup={lookup} runLookup={runLookup} />
           ) : section === 'Signing inbox' ? (
-            <section className="inbox-page"><div className="section-heading"><div><h2>Needs your signature</h2><p>{pendingCount} requests are waiting for review</p></div><span className="subtle-tag">{pendingCount} pending</span></div><RequestList signed={signed} signRequest={signRequest} /></section>
+            <section className="inbox-page"><div className="section-heading"><div><h2>Needs your signature</h2><p>{pendingCount} {pendingCount === 1 ? 'request is' : 'requests are'} waiting for review</p></div><span className="subtle-tag">{pendingCount} pending</span></div><RequestList signed={signed} signRequest={signRequest} /></section>
           ) : section === 'My records' ? (
             <RecordsPanel />
           ) : (
