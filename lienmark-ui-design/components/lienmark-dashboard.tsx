@@ -62,7 +62,7 @@ export function LienmarkDashboard() {
 
   return (
     <main className="app-shell">
-      <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
+      <aside id="app-sidebar" className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
         <a className="brand" href="#overview" onClick={() => setSection('Overview')} aria-label="Lienmark home">
           <BrandMark /><span>lienmark</span><span className="brand-beta">TESTNET</span>
         </a>
@@ -94,7 +94,7 @@ export function LienmarkDashboard() {
 
       <section className="main-area">
         <header className="topbar">
-          <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation"><Menu size={20} /></button>
+          <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="app-sidebar"><Menu size={20} /></button>
           <div className="breadcrumb"><span>Workspace</span><span className="crumb-slash">/</span><strong>{section}</strong></div>
           <div className="topbar-actions"><span className="network-pill"><span className="network-dot" /> Testnet</span><button className="icon-button" aria-label="Notifications" onClick={() => setNotice('You’re all caught up.')}><Bell size={18} /><i /></button><button className="help-button" onClick={() => setNotice('Help center is coming soon.')}><CircleHelp size={17} /></button></div>
         </header>
