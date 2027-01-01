@@ -137,7 +137,7 @@ export function LienmarkDashboard() {
           <footer className="page-footer"><span>© 2027 Lienmark</span><span><i /> Soroban RPC synced <b>·</b> PostgreSQL index current</span><span>Design stage · Testnet only</span></footer>
         </div>
       </section>
-      {notice && <div className="toast" role="status"><Sparkles size={16} /><span>{notice}</span><button onClick={() => setNotice('')} aria-label="Dismiss notification"><X size={16} /></button></div>}
+      {notice && <div className="toast" role="status" aria-live="polite" aria-atomic="true"><Sparkles size={16} /><span>{notice}</span><button onClick={() => setNotice('')} aria-label="Dismiss notification"><X size={16} /></button></div>}
     </main>
   )
 }
