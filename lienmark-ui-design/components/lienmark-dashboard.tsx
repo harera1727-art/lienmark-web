@@ -165,5 +165,13 @@ function ActivityRow({ icon: Icon, tone, title, desc, time, status }: { icon: ty
 }
 
 function RecordsPanel() {
-  return <section className="panel records-panel"><div className="section-heading"><div><h2>Your asset records</h2><p>Holds, liens, and refinance activity tied to your wallet.</p></div><button className="filter-button">All records <ChevronDown size={14} /></button></div><div className="records-table"><div className="record-table-head"><span>RECORD</span><span>ASSET</span><span>STATUS</span><span>DETAIL</span><span /></div>{records.map((record) => <div className="record-row" key={record.asset}><span className="record-name"><span className={`record-symbol ${record.tone}`}><Landmark size={16} /></span><strong>{record.title}</strong></span><span>{record.asset}</span><span className={`record-state ${record.tone}`}><i />{record.status}</span><span>{record.detail}</span><button aria-label={`Open ${record.title} record`}><ArrowUpRight size={16} /></button></div>)}</div><div className="record-disclaimer"><ShieldAlert size={16} /> Registry records are not legal filings and only reflect participating lenders.</div></section>
+  const [filter, setFilter] = useState<'all' | 'hold' | 'active'>('all')
+  const visible = filter === 'all' ? records : records.filter((record) => record.tone === filter)
+  const filterLabel = filter === 'all' ? 'All records' : filter === 'hold' ? 'Holds' : 'Liens'
+
+  function cycleFilter() {
+    setFilter((current) => (current === 'all' ? 'hold' : current === 'hold' ? 'active' : 'all'))
+  }
+
+  return <section className="panel records-panel"><div className="section-heading"><div><h2>Your asset records</h2><p>Holds, liens, and refinance activity tied to your wallet.</p></div><button className="filter-button" onClick={cycleFilter} aria-label={`Filter records: ${filterLabel}`}>{filterLabel} <ChevronDown size={14} /></button></div><div className="records-table"><div className="record-table-head"><span>RECORD</span><span>ASSET</span><span>STATUS</span><span>DETAIL</span><span /></div>{visible.map((record) => <div className="record-row" key={record.asset}><span className="record-name"><span className={`record-symbol ${record.tone}`}><Landmark size={16} /></span><strong>{record.title}</strong></span><span>{record.asset}</span><span className={`record-state ${record.tone}`}><i />{record.status}</span><span>{record.detail}</span><button aria-label={`Open ${record.title} record`}><ArrowUpRight size={16} /></button></div>)}</div><div className="record-disclaimer"><ShieldAlert size={16} /> Registry records are not legal filings and only reflect participating lenders.</div></section>
 }
